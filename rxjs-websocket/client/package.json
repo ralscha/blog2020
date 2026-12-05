@@ -11,13 +11,13 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "22.3.0",
-    "@angular/common": "22.3.0",
-    "@angular/compiler": "22.3.0",
-    "@angular/core": "22.3.0",
-    "@angular/forms": "22.3.0",
-    "@angular/platform-browser": "22.3.0",
-    "@angular/router": "22.3.0",
+    "@angular/animations": "22.3.2",
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/forms": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/router": "22.3.2",
     "date-fns": "4.4.0",
     "echarts": "6.1.0",
     "ngx-echarts": "22.0.0",
@@ -29,9 +29,9 @@
   "devDependencies": {
     "@angular/build": "22.3.0",
     "@angular/cli": "22.3.0",
-    "@angular/compiler-cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.2",
     "local-web-server": "5.4.2",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "protobufjs-cli": "2.7.1",
     "typescript": "6.0.3"
   }
