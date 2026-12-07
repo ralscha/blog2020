@@ -17,7 +17,7 @@
     "@angular/platform-browser": "22.3.2",
     "@angular/router": "22.3.2",
     "@capacitor-community/fcm": "8.2.2",
-    "@capacitor/android": "8.6.3",
+    "@capacitor/android": "9.0.0",
     "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.6.3",
     "@capacitor/haptics": "8.0.2",
