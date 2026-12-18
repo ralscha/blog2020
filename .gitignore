@@ -1,6 +1,11 @@
-/.project
+.project
+.classpath
+.factorypath
+.settings/
 node_modules
 target
 bun.lock
 package-lock.json
 *.exe
+/1
+/babelfishchat/server/visiondemo-*.json
