@@ -3,11 +3,11 @@ package main
 import (
 	"encoding/base64"
 	"errors"
-	"github.com/pulumi/pulumi-aws/sdk/v4/go/aws/cloudwatch"
-	"github.com/pulumi/pulumi-aws/sdk/v4/go/aws/ecr"
-	"github.com/pulumi/pulumi-aws/sdk/v4/go/aws/iam"
-	"github.com/pulumi/pulumi-aws/sdk/v4/go/aws/lambda"
-	"github.com/pulumi/pulumi-docker/sdk/v3/go/docker"
+	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cloudwatch"
+	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ecr"
+	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
+	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/lambda"
+	"github.com/pulumi/pulumi-docker/sdk/v5/go/docker"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"strings"
 )
@@ -85,26 +85,26 @@ func createEcrRepositoryLifecycle(ctx *pulumi.Context, err error, repo *ecr.Repo
 	return err
 }
 
-func getRegistryInfo(ctx *pulumi.Context, repo *ecr.Repository) docker.ImageRegistryOutput {
-	registryInfo := repo.RegistryId.ApplyT(func(id string) (docker.ImageRegistry, error) {
+func getRegistryInfo(ctx *pulumi.Context, repo *ecr.Repository) docker.RegistryOutput {
+	registryInfo := repo.RegistryId.ApplyT(func(id string) (docker.Registry, error) {
 		creds, err := ecr.GetCredentials(ctx, &ecr.GetCredentialsArgs{RegistryId: id})
 		if err != nil {
-			return docker.ImageRegistry{}, err
+			return docker.Registry{}, err
 		}
 		decoded, err := base64.StdEncoding.DecodeString(creds.AuthorizationToken)
 		if err != nil {
-			return docker.ImageRegistry{}, err
+			return docker.Registry{}, err
 		}
 		parts := strings.Split(string(decoded), ":")
 		if len(parts) != 2 {
-			return docker.ImageRegistry{}, errors.New("invalid credentials")
+			return docker.Registry{}, errors.New("invalid credentials")
 		}
-		return docker.ImageRegistry{
-			Server:   creds.ProxyEndpoint,
-			Username: parts[0],
-			Password: parts[1],
+		return docker.Registry{
+			Server:   &creds.ProxyEndpoint,
+			Username: &parts[0],
+			Password: &parts[1],
 		}, nil
-	}).(docker.ImageRegistryOutput)
+	}).(docker.RegistryOutput)
 	return registryInfo
 }
 
@@ -147,7 +147,7 @@ func createLambda(ctx *pulumi.Context, image *docker.Image, role *iam.Role) (*la
 	}
 
 	args := &lambda.FunctionArgs{
-		ImageUri:    image.ImageName,
+		ImageUri:    image.RepoDigest,
 		MemorySize:  pulumi.Int(128),
 		Name:        pulumi.String(name),
 		PackageType: pulumi.String("Image"),

@@ -1,6 +1,5 @@
 {
   "appId": "ch.rasc.push",
   "appName": "push",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "webDir": "www"
 }
